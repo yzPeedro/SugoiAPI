@@ -64,9 +64,27 @@ final class AnimeFireProxyController
             ]);
 
             $response = $client->request('GET', self::API_BASE . $path, ['query' => $query + ['v' => '3']]);
-            $payload = json_decode((string) $response->getBody(), true);
+            $rawBody = (string) $response->getBody();
+            $payload = json_decode($rawBody, true);
             if (!is_array($payload)) {
-                return $this->json(['error' => true, 'message' => 'O AnimeFire retornou JSON inválido.'], 502);
+                $contentType = $response->getHeaderLine('Content-Type');
+                $preview = substr(preg_replace('/\\s+/', ' ', strip_tags($rawBody)) ?? '', 0, 300);
+                error_log(sprintf(
+                    '[AnimeFireProxy] Invalid JSON: upstream_status=%d content_type=%s body_preview=%s',
+                    $response->getStatusCode(),
+                    $contentType !== '' ? $contentType : '(missing)',
+                    $preview
+                ));
+
+                return $this->json([
+                    'error' => true,
+                    'message' => 'O AnimeFire retornou uma resposta que não é JSON.',
+                    'diagnostic' => [
+                        'upstream_status' => $response->getStatusCode(),
+                        'content_type' => $contentType !== '' ? $contentType : null,
+                        'body_preview' => $preview,
+                    ],
+                ], 502);
             }
 
             return $this->json($payload, $response->getStatusCode());
