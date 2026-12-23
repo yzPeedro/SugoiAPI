@@ -63,7 +63,7 @@ final class AnimeFireProxyController
                 ],
             ]);
 
-            $response = $client->request('GET', self::API_BASE . $path, ['query' => $query]);
+            $response = $client->request('GET', self::API_BASE . $path, ['query' => $query + ['v' => '3']]);
             $payload = json_decode((string) $response->getBody(), true);
             if (!is_array($payload)) {
                 return $this->json(['error' => true, 'message' => 'O AnimeFire retornou JSON inválido.'], 502);
