@@ -181,7 +181,7 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
         ]);
 
         $response = $client->request('GET', self::BASE_URL.$path, [
-            'query' => $query,
+            'query' => $query + ['v' => '3'],
         ]);
         $data = json_decode((string) $response->getBody(), true);
 
