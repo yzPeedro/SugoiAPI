@@ -13,7 +13,6 @@ class Kernel extends BaseKernel
     use MicroKernelTrait;
 
     public const PROVIDERS = [
-        'superflix' => SuperflixProvider::class,
         'animesonlinecc' => AnimesOnlineCCProvider::class,
         'animefire' => AnimeFireProvider::class,
     ];
