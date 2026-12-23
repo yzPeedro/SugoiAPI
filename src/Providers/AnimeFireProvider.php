@@ -191,6 +191,11 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
         return false;
     }
 
+    public function mustHandleResponse(): bool
+    {
+        return false;
+    }
+
     public function responseHasError(ResponseInterface $response): bool
     {
         return $response->getStatusCode() >= 400;
