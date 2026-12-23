@@ -127,15 +127,17 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
 
     private function normalizeTitle(string $value): string
     {
-        $value = strtolower(trim($value));
+        $value = trim($value);
         $value = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;
+        $value = strtolower($value);
         return preg_replace('/[^a-z0-9]/', '', $value) ?? '';
     }
 
     private function slugify(string $value): string
     {
-        $value = strtolower(trim($value));
+        $value = trim($value);
         $value = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;
+        $value = strtolower($value);
         return trim(preg_replace('/[^a-z0-9]+/', '-', $value) ?? '', '-');
     }
 
