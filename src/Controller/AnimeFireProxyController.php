@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Controller;
+namespace App\Controller;
 
-use GuzzleHttp\\Client;
-use GuzzleHttp\\Exception\\GuzzleException;
-use Symfony\\Component\\HttpFoundation\\JsonResponse;
-use Symfony\\Component\\HttpFoundation\\Request;
-use Symfony\\Component\\Routing\\Attribute\\Route;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\GuzzleException;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Attribute\Route;
 
 final class AnimeFireProxyController
 {
@@ -71,7 +71,7 @@ final class AnimeFireProxyController
             }
 
             return $this->json($payload, $response->getStatusCode());
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             error_log('[AnimeFireProxy] ' . $exception::class . ': ' . $exception->getMessage());
             return $this->json(['error' => true, 'message' => 'Não foi possível consultar o AnimeFire.'], 502);
         }
