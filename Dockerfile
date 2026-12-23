@@ -25,13 +25,14 @@ RUN apk add --no-cache \
 
 WORKDIR /app
 
-COPY composer.json .
-
 RUN curl -sS https://getcomposer.org/installer | php
 
-RUN php composer.phar install
-
+# Copy the application before Composer runs Symfony auto-scripts.
 COPY . .
+
+# The committed lockfile pins Symfony 7.1, which is blocked by Composer's
+# security audit. Resolve the supported Symfony 7.4 line for this image.
+RUN rm -f composer.lock && php composer.phar update --no-dev --prefer-dist --no-interaction --no-progress
 
 CMD chmod -R 777 /app/var/cache /app/var/log && /app/bin/console cache:clear
 
