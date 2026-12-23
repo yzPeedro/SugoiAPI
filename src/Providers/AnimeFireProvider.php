@@ -49,7 +49,7 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
             // Preferir áudio dublado, mantendo outras opções como alternativas.
             usort($streams, static fn (array $a, array $b): int =>
                 (int) !str_contains(strtolower((string) ($a['audio'] ?? '')), 'dublado')
-                <=> (int) !str_contains(mb_strtolower((string) ($b['audio'] ?? '')), 'dublado')
+                <=> (int) !str_contains(strtolower((string) ($b['audio'] ?? '')), 'dublado')
             );
 
             $result = [];
@@ -127,14 +127,14 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
 
     private function normalizeTitle(string $value): string
     {
-        $value = mb_strtolower(trim($value));
+        $value = strtolower(trim($value));
         $value = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;
         return preg_replace('/[^a-z0-9]/', '', $value) ?? '';
     }
 
     private function slugify(string $value): string
     {
-        $value = mb_strtolower(trim($value));
+        $value = strtolower(trim($value));
         $value = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;
         return trim(preg_replace('/[^a-z0-9]+/', '-', $value) ?? '', '-');
     }
