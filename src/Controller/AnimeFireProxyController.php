@@ -22,7 +22,7 @@ final class AnimeFireProxyController
 
         $query = trim((string) $request->query->get('q', ''));
         $page = (int) $request->query->get('page', 1);
-        if ($query === '' || mb_strlen($query) > 120 || $page < 1 || $page > 10) {
+        if ($query === '' || strlen($query) > 480 || $page < 1 || $page > 10) {
             return $this->json(['error' => true, 'message' => 'Parâmetros de pesquisa inválidos.'], 400);
         }
 
