@@ -7,7 +7,6 @@ use App\\Providers\\Contracts\\MediaProviderPropertiesInterface;
 use App\\Providers\\Contracts\\MediaProviderRulesInterface;
 use Psr\\Http\\Message\\ResponseInterface;
 use GuzzleHttp\\Client;
-use GuzzleHttp\\Exception\\GuzzleException;
 
 class AnimeFireProvider implements MediaProviderInterface, MediaProviderPropertiesInterface, MediaProviderRulesInterface
 {
@@ -49,7 +48,7 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
 
             // Preferir áudio dublado, mantendo outras opções como alternativas.
             usort($streams, static fn (array $a, array $b): int =>
-                (int) !str_contains(mb_strtolower((string) ($a['audio'] ?? '')), 'dublado')
+                (int) !str_contains(strtolower((string) ($a['audio'] ?? '')), 'dublado')
                 <=> (int) !str_contains(mb_strtolower((string) ($b['audio'] ?? '')), 'dublado')
             );
 
