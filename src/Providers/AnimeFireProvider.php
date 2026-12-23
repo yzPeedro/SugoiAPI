@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Providers;
+namespace App\Providers;
 
-use App\\Providers\\Contracts\\MediaProviderInterface;
-use App\\Providers\\Contracts\\MediaProviderPropertiesInterface;
-use App\\Providers\\Contracts\\MediaProviderRulesInterface;
-use Psr\\Http\\Message\\ResponseInterface;
-use GuzzleHttp\\Client;
+use App\Providers\Contracts\MediaProviderInterface;
+use App\Providers\Contracts\MediaProviderPropertiesInterface;
+use App\Providers\Contracts\MediaProviderRulesInterface;
+use Psr\Http\Message\ResponseInterface;
+use GuzzleHttp\Client;
 
 class AnimeFireProvider implements MediaProviderInterface, MediaProviderPropertiesInterface, MediaProviderRulesInterface
 {
@@ -63,7 +63,7 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
             }
 
             return $result;
-        } catch (\\Throwable) {
+        } catch (\Throwable) {
             // Falha na fonte ou mudança de contrato: não derrubar a resposta da API.
             return [];
         }
@@ -119,7 +119,7 @@ class AnimeFireProvider implements MediaProviderInterface, MediaProviderProperti
         $data = json_decode((string) $response->getBody(), true);
 
         if (!is_array($data) || !isset($data['data'])) {
-            throw new \\UnexpectedValueException('Resposta inválida da API AnimeFire.');
+            throw new \UnexpectedValueException('Resposta inválida da API AnimeFire.');
         }
 
         return $data;
